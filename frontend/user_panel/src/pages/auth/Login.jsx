@@ -1,5 +1,5 @@
 import React from 'react'
-import login_banner from  "../../assets/login-banner.avif"
+import login_banner from  "../../assets/water.png"
 import '../auth/auth.css'
 import { Form, Link, Links, useNavigate } from 'react-router-dom'
 import axios from 'axios'

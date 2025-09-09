@@ -10,27 +10,36 @@ const OrderList = () => {
   }, []);
 
   const fetchOrders = async () => {
-    const token = localStorage.getItem('token');
-    try {
-      const res = await axios.get('http://localhost:4000/api/admin/order', {
-        headers: { token }
-      });
-      setOrders(res.data.order || []);
-    } catch (err) {
-      console.error('Failed to fetch orders:', err.message);
-    }
-  };
+  const token = localStorage.getItem('token');
+  try {
+    const res = await axios.get('http://localhost:4000/api/admin/order', {
+      headers: { token }
+    });
+
+    // Filter out inactive users
+    const activeOrders = (res.data.order || []).filter(order => order.user?.active);
+
+    // Sort by createdAt (descending)
+    const sortedOrders = activeOrders.sort(
+      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
+    );
+
+    setOrders(sortedOrders);
+  } catch (err) {
+    console.error('Failed to fetch orders:', err.message);
+  }
+};
 
   const handleStatusChange = async (orderId, newStatus) => {
     const token = localStorage.getItem('token');
     try {
       const res = await axios.put(
-        `http://localhost:4000/api/orderStatus/update/${orderId}`,
+        `http://localhost:4000/api/orders/${orderId}/status`,
         { status: newStatus },
         { headers: { token } }
       );
       alert(res.data.message);
-      fetchOrders(); // Refresh orders
+      fetchOrders(); // Refresh orders after update
     } catch (err) {
       console.error('Error updating status:', err.message);
       alert('Failed to update status');
@@ -57,7 +66,11 @@ const OrderList = () => {
           <tbody>
             {orders.length > 0 ? (
               orders.map((order, index) => (
-                <tr key={order._id} className="slide-up">
+                <tr
+                  key={order._id}
+                  className={`slide-up ${order.user?.isFraud ? 'fraud-user' : ''}`}
+                >
+
                   <td>{index + 1}</td>
                   <td>{order._id}</td>
                   <td>{order.user?.name || 'N/A'}</td>
@@ -75,9 +88,10 @@ const OrderList = () => {
                     <select
                       value={order.status}
                       onChange={(e) => handleStatusChange(order._id, e.target.value)}
+                      disabled={order.status === "delivered" || order.status === "cancelled" || order.status === "returned" || order.status === "return_rejected"} // disable when delivered
                     >
                       <option value="pending">Pending</option>
-                      <option value="comfirmed">Confirmed</option>
+                      <option value="comfirmed">Comfirmed</option>
                       <option value="shipping">Shipping</option>
                       <option value="delivered">Delivered</option>
                       <option value="cancelled">Cancelled</option>

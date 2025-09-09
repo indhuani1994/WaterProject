@@ -27,11 +27,23 @@ const orderSchema = new mongoose.Schema({
         type : String,
         required : true
     },
+    area :{
+        type:String,
+        
+    },
     status: {
         type : String,
         default: 'pending',
-        enum: ['pending', 'comfirmed' , 'shipping' , 'delivered' , 'cancelled']
+        enum: ['pending', 'comfirmed' , 'shipping' , 'delivered' , 'cancelled', 'return_requested', 'returned','return_rejected']
     },
+    isRead: {
+        type: Boolean,
+        default: false   // new orders are unread
+    },
+    discount:{
+        type: String,
+        required: true
+    }
 
 },{timestamps: true})
 

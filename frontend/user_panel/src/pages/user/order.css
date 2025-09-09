@@ -172,4 +172,145 @@
       font-size: 0.85rem;
     }
   }
+
+  /* =========================
+   Feedback Section
+========================= */
+.feedback-form {
+  margin-top: 20px;
+  padding: 15px;
+  border-top: 1px solid #ddd;
+  background: #f9f9f9;
+  border-radius: 8px;
+  animation: fadeSlideUp 0.5s ease forwards;
+}
+
+.feedback-form h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.feedback-form textarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 10px;
+  transition: border 0.3s ease;
+}
+
+.feedback-form textarea:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.feedback-form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  background: #fff;
+  transition: border 0.3s ease;
+}
+
+.feedback-form select:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.feedback-form button {
+  padding: 10px 18px;
+  background: #3498db;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.feedback-form button:hover {
+  background: #2980b9;
+  transform: translateY(-2px);
+}
+
+.feedback-form button:active {
+  transform: scale(0.98);
+}
+
+.cancel-btn {
+  background: #ff4d4d;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.cancel-btn:hover {
+  background: #e60000;
+}
+
+.return-btn {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.return-btn:hover {
+  background-color: #e68900;
+}
+
+.return-btn {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.return-btn:hover {
+  background-color: #e68900;
+}
+
+.return-pending {
+  color: #ff9800;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.return-success {
+  color: green;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.routes-list{
+  margin-top: 10px;
+}
+
+
+.status.return_requested { background: #f39c12; }  /* orange */
+.status.returned { background: #27ae60; }          /* green */
+.status.return_rejected { background: #e74c3c; }  /* red (optional if admin rejects) */
+
+
+
+
+
   

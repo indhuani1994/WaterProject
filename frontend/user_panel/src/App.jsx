@@ -17,6 +17,11 @@ import OrderList from './pages/admin/pages/OrderList'
 import UserList from './pages/admin/pages/UserList'
 import Myprofile from './pages/user/MyProfile'
 
+import NotificationBell from './pages/user/NotificationBell/NotificationBell'
+import AdminNotifications from './pages/admin/pages/AdminNotifications/AdminNotifications'
+import AdminReturnPage from './pages/admin/pages/AdminReturnPage/AdminReturnPage'
+import AdminMapManager from './pages/admin/pages/AdminMapManager'
+
 
 const App = () => {
   return (
@@ -35,6 +40,7 @@ const App = () => {
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path='/search' element={<SearchResults />} />
         <Route path='/myprofile' element={<Myprofile />} />
+        <Route path='/notification' element={< NotificationBell/>} />
 
 
         <Route path='/admin/dashboard' element={
@@ -50,6 +56,20 @@ const App = () => {
 
         <Route path='/admin/users' element={
           <AdminLayout><UserList /></AdminLayout>
+        } />
+
+        
+        <Route path='/admin/notifications' element={
+          <AdminLayout><AdminNotifications/></AdminLayout>
+        } />
+
+           <Route path='/admin/return' element={
+          <AdminLayout><AdminReturnPage/></AdminLayout>
+        } />
+
+
+           <Route path='/admin/map' element={
+          <AdminLayout><AdminMapManager/></AdminLayout>
         } />
 
 

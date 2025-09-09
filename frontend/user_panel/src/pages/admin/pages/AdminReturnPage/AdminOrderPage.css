@@ -1,0 +1,47 @@
+.approve-btn {
+  background: #27ae60;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  margin-right: 5px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.reject-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.approve-btn:hover {
+  background: #219150;
+}
+
+.reject-btn:hover {
+  background: #c0392b;
+}
+
+.status.return_requested {
+  background: #f39c12;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.status.return_approved {
+  background: #27ae60;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+.status.return_rejected {
+  background: #e74c3c;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+}

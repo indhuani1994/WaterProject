@@ -132,7 +132,7 @@ const ProductDetails = () => {
 
               <div className="actions">
                 <button className="cart-btn" onClick={handleCart}>Add to Cart</button>
-                <button className="buy-btn">Buy Now</button>
+                {/* <button className="buy-btn">Buy Now</button> */}
               </div>
             </div>
           </div>

@@ -22,7 +22,22 @@ const schema = new mongoose.Schema({
         type: String,
         enum: ['user', 'admin'],
         default: 'user'
-      }
+      },
+
+    referral_code: { type: String, unique: true },
+     points: { type: Number, default: 0 } ,
+     cancelCount: { 
+        type: Number, 
+        default: 0 
+    },
+    isFraud: { 
+        type: Boolean, 
+        default: false 
+    } ,
+    active:{
+        type:Boolean,
+        default: true
+    }
 
 },{timestamps:true})
 

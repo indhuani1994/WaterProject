@@ -57,3 +57,8 @@
     to { transform: translateY(0); opacity: 1; }
   }
   
+  .fraud-user {
+  background-color: #ffcccc !important; /* light red */
+  color: #a10000; /* dark red text */
+  font-weight: bold;
+}

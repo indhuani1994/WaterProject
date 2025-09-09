@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import '../style/Dashboard.css';
 import axios from 'axios';
+import StockGraph from '../../../components/StockGraph';
+import OrderGraph from '../../../components/OrderGraph';
 
 const Dashboard = () => {
   const [stats, setStats] = useState({
@@ -13,6 +15,7 @@ const Dashboard = () => {
 
       const fetchproduct = async() => {
           const token = localStorage.getItem('token')
+          console.log(token)
        try {
            const product = await axios.get("http://localhost:4000/api/product/all-products")
            const order = await axios.get("http://localhost:4000/api/admin/order",{
@@ -55,6 +58,8 @@ const Dashboard = () => {
           <p>{stats.users}</p>
         </div>
       </div>
+      <StockGraph />
+      <OrderGraph />
     </div>
   );
 };

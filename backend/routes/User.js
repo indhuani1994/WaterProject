@@ -1,5 +1,5 @@
 const express = require('express')
-const { registeruser, verifyuser, loginuser, myprofile, getAllUsers, editProfile } = require('../controller/user')
+const { registeruser, verifyuser, loginuser, myprofile, getAllUsers, editProfile, changeAdminPassword, toggleUserActive } = require('../controller/user')
 const { isauth } = require('../middleware/isauth')
 
 const router = express.Router()
@@ -9,6 +9,19 @@ router.post("/user/verify",verifyuser)
 router.post("/user/login",loginuser)
 router.get('/user/profile',isauth,myprofile)
 router.put("/user/editprofile",isauth,editProfile)
+router.put("/admin/change-password",isauth, changeAdminPassword);
+router.put(
+  "/admin/toggle-active",
+  isauth,
+  async (req, res, next) => {
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ success: false, message: "Access denied" });
+    }
+    next();
+  },
+  toggleUserActive
+);
+
 router.get('/all-users',isauth,async(req,res,next) => {
 
     if(req.user.role !== 'admin'){

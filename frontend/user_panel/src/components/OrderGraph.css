@@ -1,0 +1,28 @@
+.order-graph-container {
+  padding: 24px;
+  background: linear-gradient(to bottom right, #ffffff, #f9fafb, #f3f4f6);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  max-width: 100%;
+  margin-top: 70px;
+}
+
+.order-graph-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.order-graph-header h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #1f2937;
+  margin: 0;
+}
+
+.order-graph-chart {
+  height: 400px;
+  width: 100%;
+}

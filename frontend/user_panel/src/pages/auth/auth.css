@@ -9,11 +9,13 @@ input[type=number]::-webkit-outer-spin-button {
   margin: 0;
 }
 
-
 .auth_main {
     display: flex;
-    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
-    ;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, 
+                rgba(0, 0, 0, 0.12) 0px -12px 30px, 
+                rgba(0, 0, 0, 0.12) 0px 4px 6px, 
+                rgba(0, 0, 0, 0.17) 0px 12px 13px, 
+                rgba(0, 0, 0, 0.09) 0px -3px 5px;
     margin: 0 auto;
     width: 80%;
     margin-top: 40px;
@@ -21,7 +23,7 @@ input[type=number]::-webkit-outer-spin-button {
 }
 
 .login_main {
-    background-color: #3EB599;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
 }
@@ -54,7 +56,7 @@ input[type=number]::-webkit-outer-spin-button {
 .login_content button {
     padding: 15px 80px;
     border-radius: 20px;
-    background-color: #3EB599;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border: 2px solid white;
     font-size: 30px;
     font-family: sans-serif;
@@ -67,13 +69,12 @@ input[type=number]::-webkit-outer-spin-button {
     align-items: center;
     display: flex;
     flex-direction: column;
-    /* justify-content: center; */
     text-align: center;
     margin-top: 100px;
 }
 
 .register_main h1 {
-    color: #3EB599;
+    color: #667eea;
     font-family: sans-serif;
     font-size: 45px;
 }
@@ -87,7 +88,6 @@ input[type=number]::-webkit-outer-spin-button {
 
 .register_input {
     margin-top: 50px;
-
 }
 
 .register_input input {
@@ -101,7 +101,7 @@ input[type=number]::-webkit-outer-spin-button {
 .register_main button {
     padding: 15px 80px;
     border-radius: 30px;
-    background-color: #3EB599;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border: 2px solid white;
     font-size: 30px;
     font-family: sans-serif;
@@ -109,11 +109,10 @@ input[type=number]::-webkit-outer-spin-button {
     margin-top: 50px;
 }
 
-
 /* otp */
 
-.otp_main{
-    background: radial-gradient(circle, #3EB599 0%, #2E8671 70%);
+.otp_main {
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
     width: 100%;
     height: 100vh;
     display: flex;
@@ -121,39 +120,39 @@ input[type=number]::-webkit-outer-spin-button {
     align-items: center;
 }
 
-.otp_content{
+.otp_content {
     background-color: rgba(255, 255, 255, 0.3); 
     backdrop-filter: blur(10px);
     width: 60%;
     height: max-content;
     margin: 0 auto;
     text-align: center;
-    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
-    
-  
-    
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, 
+                rgba(0, 0, 0, 0.12) 0px -12px 30px, 
+                rgba(0, 0, 0, 0.12) 0px 4px 6px, 
+                rgba(0, 0, 0, 0.17) 0px 12px 13px, 
+                rgba(0, 0, 0, 0.09) 0px -3px 5px;
 }
 
-.otp_content h1{
+.otp_content h1 {
     font-family: sans-serif;
     font-size: 40px;
     font-weight: 700;
     margin-top: 70px;
-   
 }
 
-.otp_content h6{
+.otp_content h6 {
     font-family: sans-serif;
     font-size: 20px;
     font-weight: 300;
     margin-top: 30px;
 }
 
-.otp_input_main{
+.otp_input_main {
     margin-top: 40px;
 }
 
-.otp_input{
+.otp_input {
     border-radius: 50%;
     padding: 40px 10px;
     width: 70px;
@@ -163,120 +162,107 @@ input[type=number]::-webkit-outer-spin-button {
     font-size: 20px;
 }
 
-.verify_btn{
+.verify_btn {
     margin-top: 40px;
     padding: 15px 150px;
-    background-color: #3EB599;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border: 2px solid black;
     font-size: 30px;
     font-family: sans-serif;
     border-radius: 30px;
-   
 }
 
-.otp_content p{
+.otp_content p {
     margin-top: 40px;
     font-size: 20px;
 }
 
-.resend_btn{
-    
+.resend_btn {
    border: none;
    font-family: sans-serif;
    font-weight: 700;
    font-size: 15px;
-   
    background-color: transparent;
    padding-bottom: 40px;
-
 }
 
 /* login */
 
-
-.login_container2{
+.login_container2 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    /* justify-content: center; */
-    background: radial-gradient(circle, #3EB599 0%, #2E8671 70%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
     width: 100%;
     height: 100vh;
 }
 
-.login_main2{
+.login_main2 {
     margin: 0 auto;
     width: 35%;
     height: 85vh;
     background-color: rgba(255, 255, 255, 0.3); 
-    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 54px 55px, 
+                rgba(0, 0, 0, 0.12) 0px -12px 30px, 
+                rgba(0, 0, 0, 0.12) 0px 4px 6px, 
+                rgba(0, 0, 0, 0.17) 0px 12px 13px, 
+                rgba(0, 0, 0, 0.09) 0px -3px 5px;
     text-align: center;
     margin-top: 60px;
 }
 
-.login_banner2{
+.login_banner2 {
     overflow: hidden;
-   
     width: 100%;
     height: 40vh;
 }
 
-.login_banner2 img{
+.login_banner2 img {
     margin: 0 auto;
     width: 100%;
     object-fit: cover;
-      
 }
 
-.login_content2{
+.login_content2 {
     margin-top: 30px;
     width: 100%;
     margin-left: 10px;
 }
 
-.login_content2 h1{
+.login_content2 h1 {
     margin-right: 220px;
     font-family: sans-serif;
-
 }
 
-.login_input{
+.login_input {
     display: flex;
     flex-direction: column;
     width: 80%;
     gap: 20px;
     margin-top: 20px;
-
-   
 }
 
-.login_input input{
+.login_input input {
     padding: 15px;
     border-radius: 20px;
     border: none;
     margin-left: 90px;
-    
 }
 
-.login_content2 button{
+.login_content2 button {
     margin-top: 30px;
     padding: 10px 80px;
-    background: linear-gradient(135deg, #6fd0c8 0%, #f7a8bc 100%);
-
-
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     border: 2px solid black;
     font-size: 20px;
     font-family: sans-serif;
     border-radius: 30px;
     margin-right: 15px;
-    /* border: none; */
 }
 
-.create{
+.create {
     font-size: 20px;
     font-family: sans-serif;
     color: rgba(0,0,0,0.5);
     text-decoration: none;
-    
 }
-

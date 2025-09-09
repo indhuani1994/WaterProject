@@ -1,17 +1,18 @@
 const nodemailer = require('nodemailer')
 
-const sendmail = async (email, subject, text) => {
 
-    // config
+const sendmail = async (email, subject, text) => {
+    // Gmail SMTP transport
     const transport = nodemailer.createTransport({
-        host: "smtp.gmail.com",
-        port: 465,
-        secure: true,
+        service: "gmail", // <-- use Gmail directly
         auth: {
-            user: process.env.GMAIL,
-            pass: process.env.GPASS,
+            user: process.env.GMAIL,  // from .env
+            pass: process.env.GPASS,  // app password from .env
+        },
+        tls: {
+            rejectUnauthorized: false, // ignore self-signed certs
         }
-    })
+    });
 
     // send mail
 

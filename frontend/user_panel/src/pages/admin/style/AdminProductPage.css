@@ -137,4 +137,11 @@
   .delete-btn:hover {
     background: #c0392b;
   }
+
+  .low-stock td {
+  background-color: #fee2e2; /* light red background */
+  color: #b91c1c; /* dark red text */
+  font-weight: 600;
+}
+
   

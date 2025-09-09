@@ -135,27 +135,31 @@ const AdminProductPage = () => {
             <th>Actions</th>
           </tr>
         </thead>
-        <tbody>
-          {products.length > 0 ? (
-            products.map((prod, index) => (
-              <tr key={prod._id}>
-                <td>{index + 1}</td>
-                <td>{prod.title}</td>
-                <td>{prod.price}</td>
-                <td>{prod.category}</td>
-                <td>{prod.stock}</td>
-                <td>
-                  <button className="edit-btn" onClick={() => handleEdit(prod)}>Edit</button>
-                  <button className="delete-btn" onClick={() => handleDelete(prod._id)}>Delete</button>
-                </td>
-              </tr>
-            ))
-          ) : (
-            <tr>
-              <td colSpan="6">No products found</td>
-            </tr>
-          )}
-        </tbody>
+       <tbody>
+  {products.length > 0 ? (
+    products.map((prod, index) => (
+      <tr
+        key={prod._id}
+        className={prod.stock < 100 ? "low-stock" : ""}
+      >
+        <td>{index + 1}</td>
+        <td>{prod.title}</td>
+        <td>{prod.price}</td>
+        <td>{prod.category}</td>
+        <td>{prod.stock}</td>
+        <td>
+          <button className="edit-btn" onClick={() => handleEdit(prod)}>Edit</button>
+          <button className="delete-btn" onClick={() => handleDelete(prod._id)}>Delete</button>
+        </td>
+      </tr>
+    ))
+  ) : (
+    <tr>
+      <td colSpan="6">No products found</td>
+    </tr>
+  )}
+</tbody>
+
       </table>
 
       {showForm && (

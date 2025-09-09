@@ -11,6 +11,9 @@ const AdminSideBar = () => {
         <NavLink to="/admin/products" className="sidebar-link">Products</NavLink>
         <NavLink to="/admin/orders" className="sidebar-link">Orders</NavLink>
         <NavLink to="/admin/users" className="sidebar-link">Users</NavLink>
+        <NavLink to="/admin/notifications" className="sidebar-link">Notifications</NavLink>
+        <NavLink to="/admin/return" className="sidebar-link">Return Request</NavLink>
+        <NavLink to="/admin/map" className="sidebar-link">map</NavLink>
       </nav>
     </aside>
   );

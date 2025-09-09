@@ -1,5 +1,6 @@
 const cart = require('../model/cart');
 const Cart = require('../model/cart')
+const User = require('../model/User')
 
 const Product = require('../model/Product');
 const { create } = require('../model/User');
@@ -159,3 +160,48 @@ exports.clearCart = async(req,res) => {
         })
     }
 }
+
+exports.applyDiscount = async (req, res) => {
+  try {
+    const userId = req.user._id;
+
+    const cart = await Cart.findOne({ user: userId }).populate('items.productId');
+    if (!cart || cart.items.length === 0) {
+      return res.status(400).json({ message: "Cart is empty" });
+    }
+
+    const user = await User.findById(userId);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    // 🛒 calculate total cart price
+    const totalPrice = cart.items.reduce(
+      (total, item) => total + item.productId.price * item.quantity,
+      0
+    );
+
+    let discount = 0;
+    let finalAmount = totalPrice;
+
+    if (user.points > 0) {
+      // 10 points = ₹1
+      const maxPointsUsable = Math.floor(totalPrice * 10);   // points needed to fully cover cart
+      const pointsToUse = Math.min(user.points, maxPointsUsable);
+
+      discount = pointsToUse / 10;                           // convert points → ₹
+      finalAmount = +(totalPrice - discount).toFixed(2);
+    }
+
+    return res.status(200).json({
+      success: true,
+      totalPrice,
+      discount,
+      finalAmount,
+      userPoints: user.points
+    });
+
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};

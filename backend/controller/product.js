@@ -118,57 +118,70 @@ exports.deleteProduct = async(req,res) => {
 
 // edit products
 
-exports.updateProduct = async(req,res) => {
-    try {
-        
-        if(req.user.role !== "admin"){
-            return res.status(404).json({
-                message: "unauthorized user"
-            })
-        }
-
-        const {title,description,category,price,stock} = req.body;
-        const productId = req.params.id;
-        const newImage = req.file;
-        
-        const product = await Product.findById(productId)
-        if(!product){
-            return res.status(404).json({
-                message:"product not found"
-            })
-        }
-
-        // delete old image
-
-        fs.rm(product.image ,{force : true} ,(err) => {
-            if(err) console.log("failed to delete old image",err)
-                else console.log("old image deleted");
-                
-        })
-
-        // update product fields
-
-        product.title = title || product.title
-        product.description = description ||  product.description
-        product.category = category || product.category 
-        product.price = price || product.price
-        product.stock = stock || product.stock
-
-        if(newImage){
-            product.image = newImage.path
-        }
-
-        await product.save();
-
-        return res.status(200).json({
-            message : "product update successfully",
-            product
-        })
-    } catch (error) {
-
-        return res.status(500).json({
-            message : error.message
-        })
-        
+exports.updateProduct = async (req, res) => {
+  try {
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "Unauthorized access" });
     }
-}
+
+    const { title, description, category, price, stock } = req.body;
+    const productId = req.params.id;
+    const newImage = req.file;
+
+    const product = await Product.findById(productId);
+    if (!product) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+
+    // Update product fields
+    product.title = title || product.title;
+    product.description = description || product.description;
+    product.category = category || product.category;
+    product.price = price || product.price;
+    product.stock = stock || product.stock;
+
+    // Only replace image if a new one is uploaded
+    if (newImage) {
+      // Delete old image safely
+      if (product.image && fs.existsSync(product.image)) {
+        fs.rm(product.image, { force: true }, (err) => {
+          if (err) console.log("Failed to delete old image:", err);
+          else console.log("Old image deleted");
+        });
+      }
+
+      product.image = newImage.path;
+    }
+
+    await product.save();
+
+    return res.status(200).json({
+      message: "Product updated successfully",
+      product,
+    });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+};
+
+
+// Get stock data grouped by category
+// controller/product.js
+exports.getStockGraphData = async (req, res) => {
+  try {
+    if (req.user.role !== "admin") {
+      return res.status(403).json({ message: "Unauthorized access" });
+    }
+
+    const products = await Product.find({}, "title category stock");
+
+    res.status(200).json({
+      success: true,
+      data: products
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+
